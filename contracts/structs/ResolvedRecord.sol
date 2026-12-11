@@ -3,7 +3,7 @@ pragma solidity 0.8.37;
 
 import "./DescriptorRelease.sol";
 
-/// @notice An attester's active record at a context, with its MirrorLists resolved to URLs.
+/// @notice An attester's active record at a context, with its MirrorLists resolved to URIs.
 struct ResolvedRecord {
     /// The attester that wrote this record.
     address attester;
@@ -11,8 +11,8 @@ struct ResolvedRecord {
     bytes32 contextKeyId;
     /// The descriptor releases of the record, one per supported schema MAJOR version, ordered by ascending 'schemaMajor'.
     DescriptorRelease[] releases;
-    /// The URLs of the descriptor root index file.
-    string[] descriptorUrls;
-    /// The URLs of the attestations root index file.
-    string[] attestationUrls;
+    /// The URIs of the descriptor root index file.
+    string[] descriptorUris;
+    /// The URIs of the attestations root index file.
+    string[] attestationUris;
 }

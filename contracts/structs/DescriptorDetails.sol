@@ -8,7 +8,7 @@ struct DescriptorDetails {
     /// One release per supported schema MAJOR version, ordered by strictly ascending 'schemaMajor'.
     /// A wallet picks the release matching the schema MAJOR version it supports.
     DescriptorRelease[] releases;
-    /// The ID of an already-published MirrorList of URLs leading to the root descriptors index file.
+    /// The ID of an already-published MirrorList of URIs leading to the root descriptors index file.
     /// The index file is shared by all releases and is keyed by their descriptor hashes.
     bytes32 mirrorListId;
 }

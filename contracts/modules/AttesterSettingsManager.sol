@@ -11,8 +11,9 @@ contract AttesterSettingsManager is IAttesterSettingsManager {
 
     /// @notice Replace the caller's settings: its profile URI and its declared attestation formats.
     ///
-    ///         The profile is display-only metadata and MUST NOT be used as trust input, while the declared
-    ///         formats and their revocation controllers are functional hints wallets MAY act on.
+    ///         The profile is display-only metadata and MUST NOT be used as trust input, the declared
+    ///         formats are functional hints wallets MAY act on, and the declared revocation controllers
+    ///         are where wallets MUST check revocation.
     ///         The registry checks nothing here and never calls a revocation controller.
     ///         See 'AttesterSettings' for the meaning of each field.
     ///

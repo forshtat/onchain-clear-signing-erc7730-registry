@@ -13,8 +13,8 @@ contract RecordsResolver is RecordsModule {
     ///         attester and then by context. Both parameters are lookup keys: an empty array yields no results.
     ///
     ///         The registry applies no filters. A wallet picks the schema MAJOR versions it supports from
-    ///         each record's 'releases', and may use the attester's declared formats and revocation
-    ///         controllers (see 'getAttesterSettings').
+    ///         each record's 'releases', may use the attester's declared formats, and checks revocation
+    ///         with the attester's declared revocation controllers (see 'getAttesterSettings').
     ///
     /// @param attesters      Attester addresses trusted by the wallet.
     /// @param contextKeyIds  Candidate context IDs to look up.
@@ -47,15 +47,15 @@ contract RecordsResolver is RecordsModule {
         return _recordIds[attester][contextKeyId] != bytes32(0);
     }
 
-    /// @dev Reads one active record and resolves its MirrorList IDs to URLs.
+    /// @dev Reads one active record and resolves its MirrorList IDs to URIs.
     function _resolveRecord(address attester, bytes32 contextKeyId) private view returns (ResolvedRecord memory) {
         RegistrationRecord storage record = _recordsById[_recordIds[attester][contextKeyId]];
         return ResolvedRecord({
             attester: attester,
             contextKeyId: contextKeyId,
             releases: record.descriptorDetails.releases,
-            descriptorUrls: _mirrorLists[record.descriptorDetails.mirrorListId],
-            attestationUrls: _mirrorLists[record.attestationDetails.mirrorListId]
+            descriptorUris: _mirrorLists[record.descriptorDetails.mirrorListId],
+            attestationUris: _mirrorLists[record.attestationDetails.mirrorListId]
         });
     }
 }

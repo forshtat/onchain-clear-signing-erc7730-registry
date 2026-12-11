@@ -69,8 +69,8 @@ describe("ClearSigningRegistry", async function () {
       for (const r of resolved) {
         assert.equal(r.attester.toLowerCase(), attester.toLowerCase());
         assert.deepEqual(r.releases, record.descriptorDetails.releases);
-        assert.deepEqual(r.descriptorUrls, descriptorUris);
-        assert.deepEqual(r.attestationUrls, attestationUris);
+        assert.deepEqual(r.descriptorUris, descriptorUris);
+        assert.deepEqual(r.attestationUris, attestationUris);
       }
     });
 
